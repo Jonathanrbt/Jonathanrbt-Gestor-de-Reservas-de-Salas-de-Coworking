@@ -1,0 +1,11 @@
+from sqlalchemy import Column, Integer, String, JSON
+from app.utils.database import Base
+
+class Room(Base):
+    __tablename__ = "rooms"
+
+    id = Column(Integer, primary_key=True, index=True)
+    nombre = Column(String(100), nullable=False)
+    sede = Column(String(100), nullable=False)
+    capacidad = Column(Integer, nullable=False)
+    recursos = Column(JSON, default=[])
