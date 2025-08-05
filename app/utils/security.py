@@ -1,12 +1,17 @@
+import os
 from fastapi import FastAPI, Depends, HTTPException, status
 from fastapi.responses import JSONResponse
 from fastapi_jwt_auth import AuthJWT
 from fastapi_jwt_auth.exceptions import AuthJWTException
 from pydantic import BaseModel
+from dotenv import load_dotenv
+
+# Cargar variables del entorno
+load_dotenv()
 
 # Configuración JWT
 class JWTSettings(BaseModel):
-    authjwt_secret_key: str = "super-secret-key"
+    authjwt_secret_key: str = os.getenv("AUTHJWT_SECRET_KEY")
 
 @AuthJWT.load_config
 def get_config():
